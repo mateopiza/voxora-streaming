@@ -22,13 +22,15 @@
     </p>
   </div>
 
-  <p align="center" style="font-size: 1.2rem; font-weight: bold; color: #EC4899; max-width: 650px;">
-    <strong>Demo Live: <a href="http://www.tryvoxora.live" style="color: #22D3EE; text-decoration: none;">www.tryvoxora.live</a></strong>
+  <p align="center" style="font-size: 1.05rem; color: #4B5563; max-width: 800px;">
+    Suite de traducción de voz en tiempo real con voz clonada, sincronización labial (lip-sync), chat omnicanal con CRM y retransmisión RTMP multi-plataforma — presentada aquí como caso de estudio de arquitectura e ingeniería.
   </p>
 
-  <p align="center" style="font-size: 1.05rem; color: #4B5563; max-width: 800px;">
-    Suite Open Source de producción en vivo, traducción de voz en tiempo real con voz clonada, sincronización labial (lip-sync), chat omnicanal con CRM y retransmisión RTMP multi-plataforma.
-  </p>
+  <div align="center" style="background-color: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 12px; padding: 14px 18px; max-width: 750px; margin: 10px 0;">
+    <p style="margin: 0; font-size: 0.98rem; color: #374151;">
+      📁 <strong>Showcase de arquitectura e ingeniería.</strong> Este repositorio documenta el diseño e implementación de un producto real cuyo desarrollo activo está actualmente pausado. Se comparte con <strong>fines de portafolio</strong> — código y documentación de referencia, no un producto activamente mantenido y listo para desplegar. Licenciado bajo <strong>MIT</strong> para que cualquiera pueda estudiarlo, reutilizarlo o construir sobre él.
+    </p>
+  </div>
 
   <p align="center">
     <strong>🌐 Idioma / Language:</strong> 
@@ -151,8 +153,7 @@ VOXORA/
 ├── 📄 CODE_OF_CONDUCT.md               # Código de conducta de la comunidad
 ├── 📄 SECURITY.md                      # Política de divulgación responsable de seguridad
 ├── 📄 LICENSE                          # Licencia Open Source (MIT)
-├── 📄 .env.example                     # Plantilla maestra de variables de entorno
-├── 📄 .env                             # Archivo .env local sanitizado
+├── 📄 .env.example                     # Plantilla maestra de variables de entorno (sin secretos reales)
 │
 ├── 📁 apps/                            # Aplicaciones del ecosistema
 │   ├── 📁 desktop/                     # (@voxora/desktop) - App Electron + Express + Native C++
@@ -211,6 +212,8 @@ Para profundizar en la ingeniería del proyecto, consulta nuestros manuales dedi
 ---
 
 ## 🛠️ Requisitos e Instalación Rápida
+
+> **Nota:** estos pasos permiten correr el código localmente para explorar la implementación. Necesitas tus propias claves de API (Groq, ElevenLabs, Supabase, Bold, etc. — ninguna está incluida) y herramientas de compilación nativa para los módulos C++. Es código de referencia compartido con fines de portafolio, no un producto empaquetado listo para usar.
 
 ### Requisitos del Sistema:
 - **Node.js**: `v20.x` o superior.
@@ -532,7 +535,9 @@ VØXORA sigue una **Estrategia de Pruebas en 5 Capas**:
 ## 🗺️ Deuda Técnica y Estado del Proyecto
 
 > [!IMPORTANT]
-> El desarrollo fue **pausado por falta de fondos** para cubrir los costos de APIs de IA (ElevenLabs, Groq, OpenRouter) y la infraestructura cloud (Supabase, Cloudflare Workers). Este proyecto es **100% Open Source (MIT)** — cualquier persona es libre de hacer fork y continuar el desarrollo.
+> El desarrollo activo fue **pausado por falta de fondos** para cubrir los costos de APIs de IA (ElevenLabs, Groq, OpenRouter) y la infraestructura cloud (Supabase, Cloudflare Workers). Lo que queda aquí se comparte como **pieza de portafolio de arquitectura e ingeniería**, no como un producto mantenido activamente.
+>
+> El código y la documentación están licenciados bajo **MIT** — cualquiera que quiera estudiar el diseño, reutilizar componentes o continuar construyendo sobre estas ideas es libre de hacerlo.
 >
 > Para el desglose completo de deuda técnica con 39 tareas priorizadas, consulta **[TECHNICAL_DEBT_AND_ROADMAP.md](TECHNICAL_DEBT_AND_ROADMAP.md)**.
 
@@ -558,8 +563,6 @@ VØXORA sigue una **Estrategia de Pruebas en 5 Capas**:
 | 🗺️ **[TECHNICAL_DEBT_AND_ROADMAP.md](TECHNICAL_DEBT_AND_ROADMAP.md)** | 39 tareas priorizadas, arquitectura auth, conectividad API, checklists | 🇪🇸 |
 | 💼 **[VOXORA_LIVE_Logica_de_Negocio.md](VOXORA_LIVE_Logica_de_Negocio_Planes_Creditos_y_Soporte.md)** | Lógica de negocio completa: planes, créditos, billeteras, Bold, Telegram, White Label | 🇪🇸 |
 | 🔒 **[SECURITY.md](SECURITY.md)** | Política de divulgación de vulnerabilidades | 🇬🇧 |
-| 🛡️ **[SECURITY-REMEDIATION.md](SECURITY-REMEDIATION.md)** | Estado de remediación de seguridad, rotación de claves, hardening de Supabase | 🇬🇧 |
-| 🔗 **[WEBHOOK-SECURITY-ROADMAP.md](WEBHOOK-SECURITY-ROADMAP.md)** | Seguridad del webhook Bold: HMAC, idempotencia, rate limiting, cutover | 🇬🇧 |
 | 🤝 **[CONTRIBUTING.md](CONTRIBUTING.md)** | Guía de contribución para desarrolladores | 🇪🇸 |
 | 📜 **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** | Código de conducta de la comunidad | 🇪🇸 |
 | 📄 **[LICENSE](LICENSE)** | Licencia MIT | 🇬🇧 |
@@ -603,6 +606,6 @@ Agradecemos a las increíbles bibliotecas de código abierto que hacen posible e
   <p><strong>"Tú hablas tu idioma, el mundo te escucha."</strong></p>
   <p>El sueño sigue vivo. Solo necesita manos que lo construyan.</p>
   <br />
-  <p><em>VØXORA Live — Open Source, Licencia MIT, 2026</em></p>
+  <p><em>VØXORA Live — Portafolio de Arquitectura e Ingeniería, Licencia MIT, 2026</em></p>
 </div>
 

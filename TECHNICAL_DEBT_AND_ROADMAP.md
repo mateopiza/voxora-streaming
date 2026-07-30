@@ -9,10 +9,10 @@
 > [!IMPORTANT]
 > **Nota del creador original:** El desarrollo activo de VØXORA fue **pausado por falta de fondos** para cubrir los costos de las APIs de IA (ElevenLabs, Groq, OpenRouter) y la infraestructura cloud (Supabase, Cloudflare Workers) necesarias para continuar las pruebas de integración y el despliegue a producción.
 >
-> **Este proyecto es 100% Open Source (MIT).** Cualquier persona, equipo o empresa es completamente libre de:
+> Este documento se conserva como **muestra de portafolio**: ilustra cómo se prioriza y documenta la deuda técnica de un sistema real en pausa. El código y la documentación están licenciados bajo **MIT**, por lo que cualquier persona, equipo o empresa es libre de:
 > - Hacer fork del repositorio y continuar el desarrollo.
 > - Resolver cualquier ítem de deuda técnica listado aquí.
-> - Comercializar, modificar o distribuir el software bajo los términos de la licencia MIT.
+> - Reutilizar, modificar o distribuir el software bajo los términos de la licencia MIT.
 >
 > Si decides continuar este proyecto, ¡estaremos encantados de verte construir sobre esta base!
 

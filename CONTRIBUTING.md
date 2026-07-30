@@ -1,6 +1,8 @@
 # 🤝 Guía de Contribución a VØXORA
 
-¡Gracias por tu interés en contribuir a **VØXORA**! Como proyecto de código abierto, dependemos de desarrolladores, diseñadores y creadores para hacer avanzar la traducción de voz y retransmisión en tiempo real.
+> **Contexto:** VØXORA se comparte como pieza de portafolio/showcase de arquitectura — el desarrollo activo está pausado y no hay un equipo manteniendo el repositorio de forma continua. Aun así, el código está bajo licencia **MIT**: si haces fork y quieres contribuir de vuelta, o simplemente reportar algo que encontraste explorando el código, esta guía sigue aplicando.
+
+¡Gracias por tu interés en **VØXORA**! Si decides hacer un fork y continuar el desarrollo, esta guía te ayuda a mantener consistencia con los estándares del proyecto original.
 
 ---
 

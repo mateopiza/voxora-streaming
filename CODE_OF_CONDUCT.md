@@ -1,5 +1,7 @@
 # 📜 Código de Conducta de la Comunidad VØXORA
 
+> Se mantiene como referencia para cualquier comunidad que surja alrededor de un fork de este proyecto (licencia MIT); no implica que exista actualmente un equipo o canal de comunidad activo.
+
 ## 1. Nuestra Promesa
 
 En el interés de fomentar un ambiente abierto y acogedor, nos comprometemos como colaboradores y mantenedores a hacer de la participación en nuestro proyecto y nuestra comunidad una experiencia libre de acoso para todos, independientemente de la edad, dimensión corporal, discapacidad, etnia, identidad y expresión de género, nivel de experiencia, nacionalidad, apariencia personal, raza, religión o identidad y orientación sexual.
