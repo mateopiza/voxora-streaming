@@ -2,25 +2,23 @@
 title: "VØXORA LIVE - Lógica de negocio, planes, créditos y soporte"
 document_id: "VXL-BIZ-OPS-001"
 version: "1.0"
-status: "Vigente"
+status: "Documento de diseño (portafolio)"
 issued_at: "2026-07-12"
-owner: "VØXORA LIVE / Soluciones 360 Technology S.A.S."
-classification: "Uso interno, comercial y aliados autorizados"
+classification: "Ejemplo de arquitectura de negocio para portafolio — MIT"
 ---
 
 # VØXORA LIVE - Lógica de negocio, planes, créditos y soporte
 
-> **Documento maestro operativo-comercial.** Define cómo VØXORA LIVE vende, cobra, acredita, mide consumo, atiende soporte y coordina sus modelos de inteligencia artificial.
+> **Documento de diseño operativo-comercial (muestra de portafolio).** Modela cómo un producto como VØXORA LIVE vendería, cobraría, acreditaría, mediría consumo, atendería soporte y coordinaría sus modelos de inteligencia artificial. Se incluye como ejemplo de diseño de lógica de negocio y modelado de sistemas, no como una política comercial vigente de una empresa operando actualmente.
 
 | Control | Valor |
 |---|---|
 | Código | `VXL-BIZ-OPS-001` |
 | Versión | `1.0` |
-| Estado | Vigente |
+| Estado | Documento de diseño (portafolio) |
 | Fecha de emisión | 12 de julio de 2026 |
-| Propietario | VØXORA LIVE / Soluciones 360 Technology S.A.S. |
-| Audiencia | Producto, ingeniería, comercial, soporte, operaciones y aliados White Label |
-| Regla de precedencia | Contrato u orden de servicio > este documento > brochure o landing > interfaz |
+| Audiencia | Lectura técnica/producto con fines de portafolio |
+| Regla de precedencia | N/A — documento de referencia, no vinculante |
 
 ## 1. Propósito
 

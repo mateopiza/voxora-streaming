@@ -1,6 +1,6 @@
 # 🏗️ Arquitectura General del Ecosistema VØXORA (Monorepo)
 
-Bienvenido a la documentación arquitectónica detallada de **VØXORA**, el ecosistema de código abierto diseñado para la traducción de voz en tiempo real, clonación vocal, sincronización labial (lip-sync) y retransmisión de streaming (RTMP / OBS Studio).
+Bienvenido a la documentación arquitectónica detallada de **VØXORA**, el ecosistema diseñado para la traducción de voz en tiempo real, clonación vocal, sincronización labial (lip-sync) y retransmisión de streaming (RTMP / OBS Studio). Este documento forma parte del material de portafolio del proyecto (licencia MIT).
 
 ---
 

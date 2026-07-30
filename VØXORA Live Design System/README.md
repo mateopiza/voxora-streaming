@@ -22,4 +22,4 @@ El **VØXORA Live Design System** define las directrices estéticas, tokens visu
 
 ## 📄 Licencia
 
-Los componentes y código del sistema de diseño están licenciados bajo **MIT**. Los logotipos e identidad de marca VOXORA pertenecen a la comunidad Open Source de VOXORA.
+Los componentes y código del sistema de diseño están licenciados bajo **MIT** como parte de este repositorio de portafolio. Los logotipos e identidad de marca VOXORA se incluyen como referencia visual del proyecto original.

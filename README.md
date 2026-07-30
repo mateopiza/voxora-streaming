@@ -22,13 +22,15 @@
     </p>
   </div>
 
-  <p align="center" style="font-size: 1.2rem; font-weight: bold; color: #EC4899; max-width: 650px;">
-    <strong>Demo Live: <a href="http://www.tryvoxora.live" style="color: #22D3EE; text-decoration: none;">www.tryvoxora.live</a></strong>
+  <p align="center" style="font-size: 1.05rem; color: #4B5563; max-width: 800px;">
+    A real-time voice translation suite — voice cloning, lip-sync, omni-channel chat with CRM, and multi-platform RTMP restreaming — presented here as an architecture &amp; engineering case study.
   </p>
 
-  <p align="center" style="font-size: 1.05rem; color: #4B5563; max-width: 800px;">
-    An Open Source suite for live production, real-time voice translation with voice cloning, lip-sync, omni-channel chat with CRM, and multi-platform RTMP restreaming.
-  </p>
+  <div align="center" style="background-color: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 12px; padding: 14px 18px; max-width: 750px; margin: 10px 0;">
+    <p style="margin: 0; font-size: 0.98rem; color: #374151;">
+      📁 <strong>Architecture &amp; engineering showcase.</strong> This repository documents the design and implementation of a real product whose active development is currently paused. It's shared for <strong>portfolio purposes</strong> — reference code and design docs, not an actively maintained product ready to deploy. Licensed under <strong>MIT</strong> so anyone can study, reuse, or build on it.
+    </p>
+  </div>
 
   <p align="center">
     <strong>🌐 Language / Idioma:</strong> 
@@ -151,8 +153,7 @@ VOXORA/
 ├── 📄 CODE_OF_CONDUCT.md               # Community Code of Conduct
 ├── 📄 SECURITY.md                      # Vulnerability Disclosure Policy
 ├── 📄 LICENSE                          # Open Source License (MIT)
-├── 📄 .env.example                     # Centralized Environment Variables Template
-├── 📄 .env                             # Local Sanitized Environment Variables
+├── 📄 .env.example                     # Centralized Environment Variables Template (no real secrets)
 │
 ├── 📁 apps/                            # Applications
 │   ├── 📁 desktop/                     # (@voxora/desktop) - Electron + Express + Native C++
@@ -211,6 +212,8 @@ For deeper engineering insights, explore our dedicated technical manuals:
 ---
 
 ## 🛠️ Prerequisites & Quickstart
+
+> **Note:** these steps let you run the code locally to explore the implementation. You'll need your own API keys (Groq, ElevenLabs, Supabase, Bold, etc. — none are included) and native build tooling for the C++ modules. This is reference code shared for portfolio purposes, not a packaged, one-click product.
 
 ### System Requirements:
 - **Node.js**: `v20.x` or higher.
@@ -680,7 +683,9 @@ graph TD
 ## 🗺️ Technical Debt & Project Status
 
 > [!IMPORTANT]
-> Development was **paused due to lack of funding** for AI API costs (ElevenLabs, Groq, OpenRouter) and cloud infrastructure (Supabase, Cloudflare Workers). This project is **100% Open Source (MIT)** — anyone is free to fork and continue development.
+> Active development was **paused due to lack of funding** for AI API costs (ElevenLabs, Groq, OpenRouter) and cloud infrastructure (Supabase, Cloudflare Workers). What remains here is shared as an **architecture and engineering portfolio piece**, not a maintained product.
+>
+> The code and documentation are licensed under **MIT** — anyone who wants to study the design, reuse components, or continue building on these ideas is free to do so.
 >
 > For the complete technical debt breakdown with 39 prioritized tasks, see **[TECHNICAL_DEBT_AND_ROADMAP.md](TECHNICAL_DEBT_AND_ROADMAP.md)**.
 
@@ -728,8 +733,6 @@ flowchart TD
 | 🗺️ **[TECHNICAL_DEBT_AND_ROADMAP.md](TECHNICAL_DEBT_AND_ROADMAP.md)** | 39 prioritized tasks, auth architecture, API connectivity, checklists | 🇪🇸 |
 | 💼 **[VOXORA_LIVE_Logica_de_Negocio.md](VOXORA_LIVE_Logica_de_Negocio_Planes_Creditos_y_Soporte.md)** | Complete business logic: plans, credits, wallets, Bold, Telegram, White Label | 🇪🇸 |
 | 🔒 **[SECURITY.md](SECURITY.md)** | Vulnerability disclosure policy | 🇬🇧 |
-| 🛡️ **[SECURITY-REMEDIATION.md](SECURITY-REMEDIATION.md)** | Security remediation status, key rotation, Supabase hardening | 🇬🇧 |
-| 🔗 **[WEBHOOK-SECURITY-ROADMAP.md](WEBHOOK-SECURITY-ROADMAP.md)** | Bold webhook security: HMAC, idempotency, rate limiting, cutover | 🇬🇧 |
 | 🤝 **[CONTRIBUTING.md](CONTRIBUTING.md)** | Developer contribution guidelines | 🇪🇸 |
 | 📜 **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** | Community code of conduct | 🇪🇸 |
 | 📄 **[LICENSE](LICENSE)** | MIT License | 🇬🇧 |
@@ -772,6 +775,6 @@ Special thanks to the open-source libraries powering this project:
   <p><strong>"You speak your language, the world listens to you."</strong></p>
   <p>The dream lives on. It just needs hands to build it.</p>
   <br />
-  <p><em>VØXORA Live — Open Source, MIT Licensed, 2026</em></p>
+  <p><em>VØXORA Live — Architecture &amp; Engineering Portfolio, MIT Licensed, 2026</em></p>
 </div>
 

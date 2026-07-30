@@ -1,20 +1,20 @@
 # 🛡️ Política de Seguridad de VØXORA
 
-El equipo de **VØXORA** se toma muy en serio la seguridad de nuestros usuarios y la integridad del software de código abierto.
+> Este repositorio se comparte como muestra de arquitectura/portafolio; el desarrollo activo está pausado y no hay una instancia en producción mantenida por un equipo. Esta política queda como referencia de buenas prácticas y para quien haga fork y despliegue el proyecto por su cuenta.
 
 ---
 
 ## 🔒 Divulgación Responsable de Vulnerabilidades
 
-Si descubres una vulnerabilidad de seguridad en cualquier proyecto del ecosistema VOXORA, te pedimos que la divulgues de forma responsable antes de hacerla pública.
+Si al revisar el código encuentras una vulnerabilidad de diseño o implementación, te agradecemos que la reportes de forma responsable en lugar de explotarla.
 
 ### ¿Cómo reportar una vulnerabilidad?
-1. **NO** abras una Issue pública en GitHub para reportar una vulnerabilidad de seguridad activa.
-2. Envía un informe privado describiendo:
+1. **NO** abras una Issue pública en GitHub para reportar una vulnerabilidad de seguridad activa (especialmente si desplegaste una instancia propia en producción).
+2. Abre un reporte de seguridad privado en GitHub (Security Advisories) describiendo:
    - El componente afectado (`App VoxoraLive`, `Extension Voxora`, `Plugin OBS`, `Website`, etc.).
    - Descripción detallada del vector de ataque y la vulnerabilidad.
    - Pasos o código PoC (Proof of Concept) para reproducir el fallo.
-3. El equipo revisará tu informe y responderá confirmando el problema y coordinando un parche de seguridad.
+3. Dado que no hay un equipo activo manteniendo el repositorio, la respuesta puede tomar tiempo o depender de quien mantenga su propio fork.
 
 ---
 
