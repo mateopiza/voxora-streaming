@@ -1,0 +1,26 @@
+{
+  "name": "voxora-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "VØXORA Monorepo — Suite de traducción de voz en tiempo real, clonación vocal, lip-sync y retransmisión RTMP",
+  "author": "VOXORA Open Source Community",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:desktop": "npm run dev --workspace=apps/desktop",
+    "dev:extension": "npm run build --workspace=apps/extension",
+    "dev:obs": "npm run dev --workspace=apps/obs-plugin",
+    "dev:website": "npm run dev --workspace=apps/website",
+    "build:desktop": "npm run build --workspace=apps/desktop",
+    "build:extension": "npm run build --workspace=apps/extension",
+    "build:obs": "npm run build --workspace=apps/obs-plugin",
+    "build:website": "npm run build --workspace=apps/website",
+    "build": "npm run build --workspaces"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.2"
+  }
+}

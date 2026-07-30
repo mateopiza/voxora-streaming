@@ -1,0 +1,68 @@
+<!-- @dsCard group="Product" viewport="1440x900" name="Auth · sign up + plans" subtitle="Register → activate plan flow" -->
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<title>VØXORA Live — Auth</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  html,body{margin:0;padding:0;font-family:var(--font-sans);color:var(--ink-black);background:var(--canvas);height:100%;overflow:hidden}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { Logo, Button, Input, Badge, GlassCard, Eyebrow, PlanCard, OrbBackdrop, SegmentedTabs } = window.VXORALiveDesignSystem_d19400;
+
+function App(){
+  const [mode, setMode] = React.useState('register');
+  return (
+    <div style={{position:'relative', height:'100vh', overflow:'hidden', padding:24, boxSizing:'border-box', display:'grid', gridTemplateColumns:'420px 1fr', gap:20}}>
+      <OrbBackdrop />
+      {/* Auth card */}
+      <div style={{position:'relative', zIndex:1, display:'flex', alignItems:'center'}}>
+        <GlassCard tone="60" radius="3xl" padding="xl" shadow="auth" style={{width:'100%'}}>
+          <div style={{display:'flex', flexDirection:'column', alignItems:'center', gap:12}}>
+            <Logo size="lg" />
+            <Eyebrow>YOUR PERSONA · YOUR VOICE · LIVE</Eyebrow>
+            <div style={{marginTop:6}}>
+              <SegmentedTabs size="sm" value={mode} onChange={setMode} items={[{value:'register',label:'Crear'},{value:'login',label:'Entrar'}]} />
+            </div>
+          </div>
+          <div style={{display:'flex', flexDirection:'column', gap:12, marginTop:20}}>
+            {mode==='register' && <Input placeholder="Tu nombre artístico" icon={<span>◐</span>} />}
+            <Input type="email" placeholder="Correo electrónico" icon={<span>✉</span>} />
+            <Input type="password" placeholder={mode==='register'?'Contraseña (mín. 8)':'Contraseña'} icon={<span>🔒</span>} />
+            <Button variant="brand" size="lg" fullWidth>{mode==='register'?'CREAR CUENTA Y ELEGIR PLAN':'INICIAR SESIÓN'}</Button>
+            <div style={{textAlign:'center', fontSize:10, fontWeight:700, letterSpacing:'.2em', textTransform:'uppercase', color:'var(--text-quiet)'}}>Pago seguro · Bold · datos cifrados</div>
+          </div>
+        </GlassCard>
+      </div>
+
+      {/* Plans grid */}
+      <div style={{position:'relative', zIndex:1, display:'flex', flexDirection:'column', gap:14}}>
+        <div style={{textAlign:'center'}}>
+          <Eyebrow>Activa tu cuenta con un plan</Eyebrow>
+          <h2 style={{margin:'6px 0 0', fontSize:22, fontWeight:300, fontFamily:'var(--font-display)'}}>Elige tu bolsa de créditos VOX</h2>
+        </div>
+        <div style={{display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:12, flex:1}}>
+          <PlanCard name="Sesión" eyebrow="Lanzamiento" price="$40.000" priceLabel="COP" credits={1000} liveHours={6}
+            features={[{label:'IA que orquesta la traducción', highlight:true},'Chat + respuestas asistidas','1 destino RTMP','Overlays y escenas']}
+            ctaLabel="Pagar con Bold"/>
+          <PlanCard name="Pro" highlight ribbon="Más popular" price="$300.000" priceLabel="COP" credits={10000} liveHours={30}
+            features={[{label:'IA que orquesta la traducción', highlight:true},'Multistreaming (3 destinos)','Estilos y emociones automáticas','Proxy regional + soporte prioritario']}
+            ctaLabel="Pagar con Bold"/>
+          <PlanCard name="Enterprise" price="A cotización" credits="∞" liveHours="Dedicado"
+            features={['Múltiples cuentas y estaciones','Panel administrativo por estudio','Proxies dedicados','VOX con políticas de estudio']}
+            ctaLabel="Contactar Ventas"/>
+        </div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body></html>

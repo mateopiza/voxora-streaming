@@ -1,0 +1,9 @@
+/* VØXORA Live — Design System entry.
+ * This file is the ONLY thing consumers need to link. It aggregates
+ * fonts + tokens; component styles live inline on components. */
+
+@import url("./tokens/fonts.css");
+@import url("./tokens/colors.css");
+@import url("./tokens/typography.css");
+@import url("./tokens/spacing.css");
+@import url("./tokens/effects.css");

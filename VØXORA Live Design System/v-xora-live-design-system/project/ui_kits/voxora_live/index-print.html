@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<title>VØXORA Live — Studio (print)</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="icon" href="../../assets/icon.png">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html,body{margin:0;padding:0;font-family:var(--font-sans);color:var(--ink-black);background:var(--canvas)}
+  a{color:var(--brand-violet)}
+  a:hover{color:var(--brand-cyan)}
+  .shell{position:relative;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:0}
+  .content{position:relative;min-height:0}
+  .tab-section{margin-top:24px}
+  .tab-section h2{
+    font-family:var(--font-display);
+    font-size:14px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;
+    color:var(--brand-violet);margin:0 0 10px;
+  }
+
+  @page { size: letter landscape; margin: 0; }
+  @media print {
+    html,body{height:auto;overflow:visible}
+    body{padding:0.4in 0.5in}
+    .shell{padding:0;height:auto;width:auto}
+    .content{height:auto}
+    /* freeze animations at end state */
+    *, *::before, *::after {
+      animation-delay: -99s !important; animation-duration: .001s !important;
+      animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+      animation-play-state: running !important; transition-duration: 0s !important;
+    }
+    .tab-section{break-inside:avoid;break-before:page;margin-top:0}
+    .tab-section:first-of-type{break-before:auto}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="./Header.jsx"></script>
+<script type="text/babel" src="./TabBar.jsx"></script>
+<script type="text/babel" src="./VoiceView.jsx"></script>
+<script type="text/babel" src="./StudioView.jsx"></script>
+<script type="text/babel" src="./ConnectView.jsx"></script>
+<script type="text/babel" src="./AgentView.jsx"></script>
+<script type="text/babel" src="./MixerView.jsx"></script>
+<script type="text/babel">
+const { OrbBackdrop } = window.VXORALiveDesignSystem_d19400;
+
+// PRINT: render every tab stacked, one section per page.
+function App(){
+  const [lang, setLang] = React.useState('es');
+  const balance = { credits: 8420, hours: 12.4, viewers: 187 };
+
+  const sections = [
+    ['Voice · traducción en vivo',  VoiceView],
+    ['Studio · escena y RTMP',      StudioView],
+    ['Connect · chat + CRM',        ConnectView],
+    ['Agent · advisor + copilot',   AgentView],
+    ['Mixer · 4 canales de audio',  MixerView],
+  ];
+
+  return (
+    <div className="shell">
+      <OrbBackdrop />
+      <div style={{position:'relative', zIndex:1, display:'flex', flexDirection:'column'}}>
+        <Header lang={lang} setLang={setLang} balance={balance} />
+        {sections.map(([label, View]) => (
+          <div key={label} className="tab-section">
+            <h2>{label}</h2>
+            <div className="content" style={{height:'6.5in'}}><View /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+<script>
+addEventListener('load', () => {
+  (async () => {
+    try { await document.fonts.ready; } catch (e) {}
+    // wait for React mount
+    for (let i = 0; i < 80; i++) {
+      if (document.querySelectorAll('.tab-section').length >= 5) break;
+      await new Promise(r => setTimeout(r, 100));
+    }
+    const imgs = Array.from(document.images).filter(i => !i.complete);
+    await Promise.race([
+      Promise.allSettled(imgs.map(i => i.decode())),
+      new Promise(r => setTimeout(r, 8000)),
+    ]);
+    setTimeout(() => window.print(), 600);
+  })();
+});
+</script>
+</body></html>

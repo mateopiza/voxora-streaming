@@ -1,0 +1,131 @@
+<!-- @dsCard group="Components" viewport="700x600" name="Core components" subtitle="Buttons, cards, badges, forms, chat, mixer" -->
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  html,body{margin:0;padding:0;font-family:var(--font-sans);color:var(--ink-black);background:var(--canvas)}
+  main{padding:20px;box-sizing:border-box;position:relative;overflow:hidden}
+  h2{font-size:9px;font-weight:900;letter-spacing:.25em;text-transform:uppercase;color:var(--text-quiet);margin:14px 0 8px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+</style>
+</head><body>
+<div id="root"></div>
+<script type="text/babel">
+const { Logo, Button, Input, Badge, GlassCard, Eyebrow, SegmentedTabs, StatTile, IconTile, FeatureCard, ModuleCard, PlanCard, ChatMessage, PrivateBubble, Toggle, Fader, OrbBackdrop } = window.VXORALiveDesignSystem_d19400;
+function App(){
+  const [lang, setLang] = React.useState('es');
+  const [tab, setTab] = React.useState('voice');
+  const [tog, setTog] = React.useState(true);
+  return (
+    <main>
+      <OrbBackdrop />
+      <div style={{position:'relative', zIndex:1}}>
+        <div className="row" style={{justifyContent:'space-between'}}>
+          <Logo size="md" />
+          <SegmentedTabs size="sm" value={lang} onChange={setLang}
+            items={[{value:'es',label:'ES'},{value:'en',label:'EN'},{value:'ru',label:'RU'}]} />
+        </div>
+
+        <h2>Buttons</h2>
+        <div className="row">
+          <Button variant="brand" size="md">CREAR CUENTA</Button>
+          <Button variant="glass" size="sm">LOG IN</Button>
+          <Button variant="dark" size="md">CONTACTAR</Button>
+          <Button variant="ghost" size="sm">← VOLVER</Button>
+          <Button variant="gradient-outline" size="md">GUARDAR</Button>
+          <Button variant="brand" size="md" disabled>DISABLED</Button>
+        </div>
+
+        <h2>Badges</h2>
+        <div className="row">
+          <Badge tone="brand">Más popular</Badge>
+          <Badge tone="cyan">Lanzamiento</Badge>
+          <Badge tone="violet">Pro</Badge>
+          <Badge tone="success">Disponible en la app</Badge>
+          <Badge tone="neutral">Próximamente</Badge>
+          <Badge tone="pink">Beta</Badge>
+          <Badge tone="dark">Enterprise</Badge>
+        </div>
+
+        <h2>Forms · Toggle</h2>
+        <div className="row" style={{alignItems:'flex-start'}}>
+          <div style={{width:220}}><Input placeholder="Correo electrónico" /></div>
+          <div style={{width:220}}><Input placeholder="Contraseña" type="password" /></div>
+          <Toggle checked={tog} onChange={setTog} label="Auto-sync" />
+        </div>
+
+        <h2>Tiles</h2>
+        <div className="row">
+          <div style={{width:150}}><StatTile tone="cyan" value="1000" label="Créditos VOX" /></div>
+          <div style={{width:150}}><StatTile tone="violet" value="6" unit="h" label="Horas Live" /></div>
+          <IconTile color="#22D3EE" size={36}><span style={{fontSize:14}}>◐</span></IconTile>
+          <IconTile color="#8B5CF6" size={36}><span style={{fontSize:14}}>◆</span></IconTile>
+          <IconTile color="#EC4899" size={36}><span style={{fontSize:14}}>♥</span></IconTile>
+          <IconTile color="#F59E0B" size={36}><span style={{fontSize:14}}>★</span></IconTile>
+          <IconTile color="#10B981" size={36}><span style={{fontSize:14}}>☁</span></IconTile>
+        </div>
+
+        <h2>Cards</h2>
+        <div className="row" style={{alignItems:'stretch'}}>
+          <div style={{width:200}}>
+            <FeatureCard icon={<span style={{fontSize:18}}>🎙</span>} title="Traducción en vivo">Habla en tu idioma; tu audiencia te escucha en otros seis.</FeatureCard>
+          </div>
+          <div style={{width:200}}>
+            <ModuleCard name="VOXORA Voice" color="#22D3EE" icon="◐" description="Traducción, mejora semántica, emociones y voz clonada." />
+          </div>
+          <div style={{width:220}}>
+            <GlassCard tone="70" radius="3xl" padding="lg" shadow="auth">
+              <Eyebrow>Vocal Glass</Eyebrow>
+              <div style={{fontSize:16,fontWeight:700,marginTop:4}}>Glass surface</div>
+              <div style={{fontSize:11,color:'var(--text-muted)',marginTop:4}}>tone 70 · radius 3xl · auth shadow</div>
+            </GlassCard>
+          </div>
+        </div>
+
+        <h2>Chat</h2>
+        <div className="row" style={{alignItems:'flex-start'}}>
+          <div style={{width:340, display:'flex', flexDirection:'column', gap:6}}>
+            <ChatMessage platform="chaturbate" username="mike_88" message="beautiful, where are you from?" translated="qué hermosa, ¿de dónde eres?" />
+            <ChatMessage platform="stripchat" username="tokyo_fan" message="konnichiwa!" translated="¡hola!" />
+            <ChatMessage platform="chaturbate" username="whale_42" message="you're the best" translated="eres la mejor" kind="tip" tipAmount={200} />
+          </div>
+          <PrivateBubble username="whale_42" message="Show me your smile!" translated="¡Muéstrame tu sonrisa!" tipAmount={500} />
+        </div>
+
+        <h2>Segmented tabs · faders</h2>
+        <div className="row" style={{alignItems:'flex-start', gap:20}}>
+          <SegmentedTabs size="md" value={tab} onChange={setTab}
+            items={[{value:'voice',label:'Voice'},{value:'studio',label:'Studio'},{value:'connect',label:'Connect'},{value:'agent',label:'Agent'}]} />
+          <div className="row" style={{gap:14, background:'var(--glass-50)', backdropFilter:'blur(16px)', border:'1px solid var(--glass-hairline)', padding:12, borderRadius:16}}>
+            <Fader value={72} label="Mic"   color="#22D3EE" />
+            <Fader value={40} label="Music" color="#8B5CF6" />
+            <Fader value={85} label="Voice" color="#EC4899" />
+            <Fader value={20} label="Fill"  color="#F59E0B" />
+          </div>
+        </div>
+
+        <h2>Pricing</h2>
+        <div className="row" style={{alignItems:'stretch'}}>
+          <div style={{width:220}}>
+            <PlanCard name="Sesión" eyebrow="Lanzamiento" price="$40.000" priceLabel="COP" credits={1000} liveHours={6}
+              features={[{label:'IA que orquesta la traducción', highlight:true},'1 destino RTMP']}
+              ctaLabel="Pagar con Bold" />
+          </div>
+          <div style={{width:220}}>
+            <PlanCard name="Pro" highlight ribbon="Más popular" price="$300.000" priceLabel="COP" credits={10000} liveHours={30}
+              features={[{label:'IA que orquesta la traducción', highlight:true},'Multistreaming (3 destinos)']}
+              ctaLabel="Pagar con Bold" />
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body></html>

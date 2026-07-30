@@ -1,0 +1,40 @@
+{
+  "name": "@voxora/obs-plugin",
+  "version": "0.3.2",
+  "private": true,
+  "main": "electron/main.cjs",
+  "description": "VOXORA Dubbing Studio — doblaje de voz en vivo publicado hacia OBS como fuente de audio o micrófono virtual.",
+  "author": "VOXORA Open Source Community",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:renderer": "vite",
+    "dev:electron": "electron . --no-sandbox",
+    "build": "tsc --noEmit && vite build",
+    "build:release": "tsc --noEmit && vite build --mode release",
+    "lint": "tsc --noEmit",
+    "test": "npm run test:app && npm run test:api",
+    "test:app": "node --test electron/*.test.cjs tests/*.test.mts",
+    "test:api": "npm --prefix dubbing-api test",
+    "build:obs-plugin": "node scripts/build-obs-plugin.mjs",
+    "dist:win": "npm run build:release && npm run build:obs-plugin && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "ffmpeg-static": "^5.3.0",
+    "obs-websocket-js": "^5.0.6",
+    "ws": "^8.21.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.0.4",
+    "electron": "^43.1.1",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.25.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3"
+  }
+}

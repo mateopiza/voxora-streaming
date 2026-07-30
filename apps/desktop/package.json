@@ -1,0 +1,63 @@
+{
+  "name": "@voxora/desktop",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron.cjs",
+  "description": "VOXORA Live — traducción de voz en tiempo real con voz clonada, lip-sync y retransmisión RTMP.",
+  "author": "VOXORA Open Source Community",
+  "license": "MIT",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "build:prod": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --minify --outfile=dist/server.cjs",
+    "protect": "node scripts/protect.cjs",
+    "start": "node dist/server.cjs",
+    "clean": "rm -rf dist dist-protected server.js",
+    "lint": "node --stack-size=4000 node_modules/typescript/lib/tsc.js --noEmit",
+    "smoke:topic": "tsx scripts/topic-smoke.ts",
+    "test": "node --test \"tests/**/*.test.cjs\" && npm run test:topic && npm run test:worker",
+    "test:topic": "tsx --test tests/*.test.ts",
+    "test:worker": "tsx --test backend-worker/tests/*.test.ts",
+    "electron:dev": "electron . --no-sandbox",
+    "electron:prod": "npm run build && npx cross-env NODE_ENV=production electron . --no-sandbox",
+    "electron:build-win": "npm run build:prod && npm run protect && npm run rebuild:win && electron-builder --win --x64",
+    "electron:build-linux": "npm run build:prod && npm run protect && electron-builder --linux --x64",
+    "deploy:app": "vite build && npx wrangler deploy",
+    "rebuild:win": "electron-rebuild -f -m native/virtual-camera-win && electron-rebuild -f -m . -o naudiodon-no-segfault-handler && node native/virtual-camera-win/scripts/stage-binaries.cjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1085.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "ffmpeg-static": "^5.3.0",
+    "multer": "^2.2.0",
+    "playwright-core": "^1.61.1"
+  },
+  "optionalDependencies": {
+    "naudiodon-no-segfault-handler": "2.4.0-no-segfault-handler"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/express": "^4.17.21",
+    "@types/multer": "^2.2.0",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.0.4",
+    "electron": "^43.1.1",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.25.0",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "node-addon-api": "^8.9.0",
+    "node-gyp": "^12.4.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3"
+  }
+}

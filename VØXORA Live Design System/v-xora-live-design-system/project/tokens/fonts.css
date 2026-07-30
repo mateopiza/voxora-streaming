@@ -1,0 +1,6 @@
+/* Webfonts. Source uses Google Fonts CDN via CSS @import — we keep the same
+ * source of truth so the design system is drop-in with zero binaries.
+ * If you need offline / bundled fonts, download the same families from
+ * fonts.google.com and swap this file for @font-face rules. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');

@@ -1,0 +1,531 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/core/**",
+              "ui_kits/voxora_live/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Inter|Space Grotesk|JetBrains Mono))/i]",
+        "message": "Font not provided by the design system. Available: Inter, Space Grotesk, JetBrains Mono."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|size|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: tone, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:brand|cyan|violet|pink|success|neutral|danger|dark)$/]",
+        "message": "<Badge> tone must be one of 'brand' | 'cyan' | 'violet' | 'pink' | 'success' | 'neutral' | 'danger' | 'dark'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:xs|sm|md)$/]",
+        "message": "<Badge> size must be one of 'xs' | 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|fullWidth|leadingIcon|trailingIcon|as|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, fullWidth, leadingIcon, trailingIcon, as."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:brand|glass|dark|ghost|gradient-outline)$/]",
+        "message": "<Button> variant must be one of 'brand' | 'glass' | 'dark' | 'ghost' | 'gradient-outline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:xs|sm|md|lg)$/]",
+        "message": "<Button> size must be one of 'xs' | 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ChatMessage'] > JSXAttribute > JSXIdentifier[name!=/^(?:platform|username|message|translated|tipAmount|kind|key|ref|className|style|children)$/]",
+        "message": "<ChatMessage> doesn't accept that prop. Declared props: platform, username, message, translated, tipAmount, kind."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ChatMessage'] > JSXAttribute[name.name='platform'] > Literal[value!=/^(?:chaturbate|stripchat|camsoda|system)$/]",
+        "message": "<ChatMessage> platform must be one of 'chaturbate' | 'stripchat' | 'camsoda' | 'system'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ChatMessage'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:message|tip|follow)$/]",
+        "message": "<ChatMessage> kind must be one of 'message' | 'tip' | 'follow'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Eyebrow'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|key|ref|className|style|children)$/]",
+        "message": "<Eyebrow> doesn't accept that prop. Declared props: tone."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Eyebrow'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:violet|cyan|pink|muted)$/]",
+        "message": "<Eyebrow> tone must be one of 'violet' | 'cyan' | 'pink' | 'muted'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Fader'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|label|color|key|ref|className|style|children)$/]",
+        "message": "<Fader> doesn't accept that prop. Declared props: value, onChange, label, color."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FeatureCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|title|children|iconColor|key|ref|className|style|children)$/]",
+        "message": "<FeatureCard> doesn't accept that prop. Declared props: icon, title, children, iconColor."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlassCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|radius|padding|shadow|blur|as|key|ref|className|style|children)$/]",
+        "message": "<GlassCard> doesn't accept that prop. Declared props: tone, radius, padding, shadow, blur, as."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlassCard'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:40|50|60|70)$/]",
+        "message": "<GlassCard> tone must be one of '40' | '50' | '60' | '70'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlassCard'] > JSXAttribute[name.name='shadow'] > Literal[value!=/^(?:none|sm|md|lg|auth|pro)$/]",
+        "message": "<GlassCard> shadow must be one of 'none' | 'sm' | 'md' | 'lg' | 'auth' | 'pro'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IconTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:color|size|radius|children|style|key|ref|className|style|children)$/]",
+        "message": "<IconTile> doesn't accept that prop. Declared props: color, size, radius, children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|key|ref|className|style|children)$/]",
+        "message": "<Input> doesn't accept that prop. Declared props: icon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Logo'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|tag|key|ref|className|style|children)$/]",
+        "message": "<Logo> doesn't accept that prop. Declared props: size, tag."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ModuleCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|description|color|icon|key|ref|className|style|children)$/]",
+        "message": "<ModuleCard> doesn't accept that prop. Declared props: name, description, color, icon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OrbBackdrop'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|key|ref|className|style|children)$/]",
+        "message": "<OrbBackdrop> doesn't accept that prop. Declared props: variant."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OrbBackdrop'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:trio|duo)$/]",
+        "message": "<OrbBackdrop> variant must be one of 'trio' | 'duo'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PlanFeature'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|highlight|key|ref|className|style|children)$/]",
+        "message": "<PlanFeature> doesn't accept that prop. Declared props: label, highlight."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PrivateBubble'] > JSXAttribute > JSXIdentifier[name!=/^(?:username|message|translated|tipAmount|avatarColor|key|ref|className|style|children)$/]",
+        "message": "<PrivateBubble> doesn't accept that prop. Declared props: username, message, translated, tipAmount, avatarColor."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SegmentedTabItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|icon|key|ref|className|style|children)$/]",
+        "message": "<SegmentedTabItem> doesn't accept that prop. Declared props: value, label, icon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|unit|label|tone|icon|key|ref|className|style|children)$/]",
+        "message": "<StatTile> doesn't accept that prop. Declared props: value, unit, label, tone, icon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatTile'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:cyan|violet|pink|amber|emerald)$/]",
+        "message": "<StatTile> tone must be one of 'cyan' | 'violet' | 'pink' | 'amber' | 'emerald'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toggle'] > JSXAttribute > JSXIdentifier[name!=/^(?:checked|onChange|label|disabled|key|ref|className|style|children)$/]",
+        "message": "<Toggle> doesn't accept that prop. Declared props: checked, onChange, label, disabled."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Badge": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "ChatMessage": {
+        "replaces": []
+      },
+      "Eyebrow": {
+        "replaces": []
+      },
+      "Fader": {
+        "replaces": []
+      },
+      "FeatureCard": {
+        "replaces": []
+      },
+      "GlassCard": {
+        "replaces": []
+      },
+      "IconTile": {
+        "replaces": []
+      },
+      "Input": {
+        "replaces": []
+      },
+      "Logo": {
+        "replaces": []
+      },
+      "ModuleCard": {
+        "replaces": []
+      },
+      "OrbBackdrop": {
+        "replaces": []
+      },
+      "PlanFeature": {
+        "replaces": []
+      },
+      "PrivateBubble": {
+        "replaces": []
+      },
+      "SegmentedTabItem": {
+        "replaces": []
+      },
+      "StatTile": {
+        "replaces": []
+      },
+      "Toggle": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--blur-lg",
+      "--blur-md",
+      "--blur-orb",
+      "--blur-orb-lg",
+      "--blur-sm",
+      "--blur-xl",
+      "--border-divider",
+      "--border-glass",
+      "--border-glass-soft",
+      "--brand-amber",
+      "--brand-blue",
+      "--brand-cyan",
+      "--brand-cyan-deep",
+      "--brand-emerald",
+      "--brand-pink",
+      "--brand-violet",
+      "--brand-violet-deep",
+      "--canvas",
+      "--canvas-alt",
+      "--container-hero",
+      "--container-lg",
+      "--container-md",
+      "--container-sm",
+      "--container-xl",
+      "--danger-bg",
+      "--danger-border",
+      "--danger-fg",
+      "--divider",
+      "--dur-base",
+      "--dur-fast",
+      "--dur-hero",
+      "--dur-slow",
+      "--ease-in-out",
+      "--ease-out",
+      "--font-display",
+      "--font-mono",
+      "--font-sans",
+      "--glass-10",
+      "--glass-40",
+      "--glass-50",
+      "--glass-60",
+      "--glass-70",
+      "--glass-hairline",
+      "--glass-hairline-soft",
+      "--gradient-brand",
+      "--gradient-brand-tri",
+      "--gradient-pro-card",
+      "--hover-scale",
+      "--hover-scale-subtle",
+      "--info-bg",
+      "--info-border",
+      "--ink-black",
+      "--ink-slate-400",
+      "--ink-slate-500",
+      "--ink-slate-600",
+      "--ink-slate-800",
+      "--ink-void",
+      "--leading-none",
+      "--leading-normal",
+      "--leading-relaxed",
+      "--leading-snug",
+      "--leading-tight",
+      "--module-agent",
+      "--module-cloud",
+      "--module-connect",
+      "--module-studio",
+      "--module-voice",
+      "--orb-opacity-cyan",
+      "--orb-opacity-pink",
+      "--orb-opacity-violet",
+      "--orb-size-lg",
+      "--orb-size-md",
+      "--orb-size-sm",
+      "--radius-2xl",
+      "--radius-3xl",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-pill",
+      "--radius-sm",
+      "--radius-xl",
+      "--radius-xs",
+      "--shadow-cta",
+      "--shadow-glass",
+      "--shadow-glass-auth",
+      "--shadow-glass-lg",
+      "--shadow-glass-sm",
+      "--shadow-inner-soft",
+      "--shadow-pro",
+      "--space-0",
+      "--space-1",
+      "--space-10",
+      "--space-12",
+      "--space-16",
+      "--space-1_5",
+      "--space-2",
+      "--space-20",
+      "--space-24",
+      "--space-2_5",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--success-bg",
+      "--success-border",
+      "--success-fg",
+      "--text-10",
+      "--text-11",
+      "--text-2xl",
+      "--text-3xl",
+      "--text-4xl",
+      "--text-5xl",
+      "--text-6xl",
+      "--text-9",
+      "--text-base",
+      "--text-body",
+      "--text-lg",
+      "--text-muted",
+      "--text-on-accent",
+      "--text-primary",
+      "--text-quiet",
+      "--text-sm",
+      "--text-whisper",
+      "--text-xl",
+      "--text-xs",
+      "--tracking-eyebrow",
+      "--tracking-mono-eyebrow",
+      "--tracking-normal",
+      "--tracking-tight",
+      "--tracking-wide",
+      "--tracking-wider",
+      "--tracking-widest",
+      "--type-card-title-weight",
+      "--type-cta-tracking",
+      "--type-cta-weight",
+      "--type-eyebrow-size",
+      "--type-eyebrow-tracking",
+      "--type-eyebrow-weight",
+      "--type-h2-weight",
+      "--type-hero-accent-weight",
+      "--type-hero-tracking",
+      "--type-hero-weight",
+      "--type-wordmark-tracking",
+      "--type-wordmark-weight",
+      "--warning-fg",
+      "--weight-black",
+      "--weight-bold",
+      "--weight-light",
+      "--weight-medium",
+      "--weight-normal",
+      "--weight-semibold"
+    ],
+    "tokenKinds": {
+      "--brand-cyan": "color",
+      "--brand-cyan-deep": "color",
+      "--brand-violet": "color",
+      "--brand-violet-deep": "color",
+      "--brand-pink": "color",
+      "--brand-amber": "color",
+      "--brand-emerald": "color",
+      "--brand-blue": "color",
+      "--ink-void": "color",
+      "--ink-black": "color",
+      "--ink-slate-800": "color",
+      "--ink-slate-600": "color",
+      "--ink-slate-500": "color",
+      "--ink-slate-400": "color",
+      "--text-primary": "font",
+      "--text-body": "font",
+      "--text-muted": "font",
+      "--text-quiet": "font",
+      "--text-whisper": "font",
+      "--text-on-accent": "font",
+      "--canvas": "color",
+      "--canvas-alt": "color",
+      "--glass-70": "color",
+      "--glass-60": "color",
+      "--glass-50": "color",
+      "--glass-40": "color",
+      "--glass-10": "color",
+      "--glass-hairline": "color",
+      "--glass-hairline-soft": "color",
+      "--divider": "color",
+      "--success-bg": "color",
+      "--success-fg": "color",
+      "--success-border": "color",
+      "--danger-bg": "color",
+      "--danger-fg": "color",
+      "--danger-border": "color",
+      "--warning-fg": "color",
+      "--info-bg": "color",
+      "--info-border": "color",
+      "--gradient-brand": "color",
+      "--gradient-brand-tri": "color",
+      "--gradient-pro-card": "color",
+      "--module-voice": "color",
+      "--module-studio": "color",
+      "--module-connect": "color",
+      "--module-agent": "color",
+      "--module-cloud": "color",
+      "--font-sans": "font",
+      "--font-display": "font",
+      "--font-mono": "font",
+      "--text-9": "font",
+      "--text-10": "font",
+      "--text-11": "font",
+      "--text-xs": "font",
+      "--text-sm": "font",
+      "--text-base": "font",
+      "--text-lg": "font",
+      "--text-xl": "font",
+      "--text-2xl": "font",
+      "--text-3xl": "font",
+      "--text-4xl": "font",
+      "--text-5xl": "font",
+      "--text-6xl": "font",
+      "--weight-light": "font",
+      "--weight-normal": "font",
+      "--weight-medium": "font",
+      "--weight-semibold": "font",
+      "--weight-bold": "font",
+      "--weight-black": "font",
+      "--leading-none": "font",
+      "--leading-tight": "font",
+      "--leading-snug": "font",
+      "--leading-normal": "font",
+      "--leading-relaxed": "font",
+      "--tracking-tight": "font",
+      "--tracking-normal": "font",
+      "--tracking-wide": "font",
+      "--tracking-wider": "font",
+      "--tracking-widest": "font",
+      "--tracking-eyebrow": "font",
+      "--tracking-mono-eyebrow": "font",
+      "--type-wordmark-tracking": "font",
+      "--type-wordmark-weight": "font",
+      "--type-eyebrow-size": "font",
+      "--type-eyebrow-weight": "font",
+      "--type-eyebrow-tracking": "font",
+      "--type-hero-weight": "font",
+      "--type-hero-accent-weight": "font",
+      "--type-hero-tracking": "font",
+      "--type-h2-weight": "font",
+      "--type-card-title-weight": "font",
+      "--type-cta-weight": "font",
+      "--type-cta-tracking": "font",
+      "--space-0": "spacing",
+      "--space-1": "spacing",
+      "--space-1_5": "spacing",
+      "--space-2": "spacing",
+      "--space-2_5": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-8": "spacing",
+      "--space-10": "spacing",
+      "--space-12": "spacing",
+      "--space-16": "spacing",
+      "--space-20": "spacing",
+      "--space-24": "spacing",
+      "--container-sm": "spacing",
+      "--container-md": "spacing",
+      "--container-lg": "spacing",
+      "--container-xl": "spacing",
+      "--container-hero": "spacing",
+      "--radius-xs": "radius",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-xl": "radius",
+      "--radius-2xl": "radius",
+      "--radius-3xl": "radius",
+      "--radius-pill": "radius",
+      "--border-glass": "color",
+      "--border-glass-soft": "color",
+      "--border-divider": "color",
+      "--blur-sm": "spacing",
+      "--blur-md": "spacing",
+      "--blur-lg": "spacing",
+      "--blur-xl": "spacing",
+      "--blur-orb": "spacing",
+      "--blur-orb-lg": "spacing",
+      "--shadow-glass-sm": "shadow",
+      "--shadow-glass": "shadow",
+      "--shadow-glass-lg": "shadow",
+      "--shadow-glass-auth": "shadow",
+      "--shadow-cta": "shadow",
+      "--shadow-pro": "shadow",
+      "--shadow-inner-soft": "shadow",
+      "--orb-size-sm": "other",
+      "--orb-size-md": "other",
+      "--orb-size-lg": "other",
+      "--orb-opacity-cyan": "other",
+      "--orb-opacity-violet": "other",
+      "--orb-opacity-pink": "other",
+      "--ease-out": "other",
+      "--ease-in-out": "other",
+      "--dur-fast": "other",
+      "--dur-base": "other",
+      "--dur-slow": "other",
+      "--dur-hero": "other",
+      "--hover-scale": "other",
+      "--hover-scale-subtle": "other"
+    },
+    "fontFamilies": [
+      "Inter",
+      "JetBrains Mono",
+      "Space Grotesk"
+    ]
+  }
+}

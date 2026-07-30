@@ -1,0 +1,104 @@
+<!-- @dsCard group="Product" viewport="1440x900" name="Landing (auth entry)" subtitle="Hero, features, plans preview" -->
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<title>VØXORA Live — Landing</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  html,body{margin:0;padding:0;font-family:var(--font-sans);color:var(--ink-black);background:var(--canvas);height:100%;overflow:hidden}
+  .shell{position:relative;height:100vh;overflow:hidden;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { Logo, Button, Badge, GlassCard, Eyebrow, SegmentedTabs, FeatureCard, ModuleCard, PlanCard, OrbBackdrop } = window.VXORALiveDesignSystem_d19400;
+
+function App(){
+  const [lang, setLang] = React.useState('es');
+  const features = [
+    ['◐','Traducción en vivo','Habla en tu idioma; tu audiencia te escucha en otros seis.','#22D3EE'],
+    ['◒','Tu voz clonada','Clonación en 30s. Suena como tú, no como un robot.','#8B5CF6'],
+    ['◑','Lip-sync inteligente','Retardo de cámara alineado con el audio traducido.','#EC4899'],
+    ['◓','Lista para transmitir','RTMP a Chaturbate, Stripchat u OBS. 1080p.','#F59E0B'],
+    ['✉','Chat integrado','Todas las plataformas en un solo feed.','#10B981'],
+    ['≡','Cable virtual','Enruta el audio traducido a cualquier software.','#3B82F6'],
+  ];
+
+  return (
+    <div className="shell">
+      <OrbBackdrop />
+      <div style={{position:'relative', zIndex:1, display:'flex', flexDirection:'column', gap:14, height:'100%'}}>
+        {/* Header */}
+        <GlassCard tone="70" radius="3xl" padding="sm" shadow="sm" style={{display:'flex', justifyContent:'space-between', alignItems:'center', padding:'10px 20px'}}>
+          <Logo size="md" />
+          <div style={{display:'flex', gap:10, alignItems:'center'}}>
+            <SegmentedTabs size="sm" value={lang} onChange={setLang} items={[{value:'es',label:'ES'},{value:'en',label:'EN'},{value:'ru',label:'RU'}]} />
+            <Button variant="glass" size="sm">INICIAR SESIÓN</Button>
+            <Button variant="brand" size="sm">COMENZAR</Button>
+          </div>
+        </GlassCard>
+
+        {/* Hero + feature grid + plans — three-column single-view */}
+        <div style={{flex:1, display:'grid', gridTemplateColumns:'1.1fr 1fr', gap:14, minHeight:0}}>
+          <div style={{display:'flex', flexDirection:'column', gap:14, minHeight:0}}>
+            {/* Hero */}
+            <GlassCard tone="60" radius="3xl" padding="xl" shadow="lg">
+              <Eyebrow>Vocal Glass Interface</Eyebrow>
+              <h1 style={{margin:'8px 0 0', fontSize:44, fontWeight:300, letterSpacing:'-.02em', lineHeight:1.05, fontFamily:'var(--font-display)'}}>
+                Transmite en <span style={{fontWeight:600, color:'var(--brand-violet)'}}>cualquier idioma.</span><br/>
+                Con <span style={{fontWeight:600, color:'var(--brand-cyan)'}}>tu propia voz.</span>
+              </h1>
+              <p style={{fontSize:13, color:'var(--text-muted)', maxWidth:560, marginTop:12, lineHeight:1.6}}>VØXORA traduce lo que dices en tiempo real, lo pronuncia con un clon de tu voz y sincroniza tu cámara para que tus labios coincidan.</p>
+              <div style={{display:'flex', gap:10, marginTop:16, alignItems:'center'}}>
+                <Button variant="brand" size="lg" trailingIcon={<span>→</span>}>CREAR MI CUENTA</Button>
+                <span style={{fontSize:10, fontWeight:700, letterSpacing:'.2em', textTransform:'uppercase', color:'var(--text-quiet)'}}>Pago seguro · Bold · sin suscripción</span>
+              </div>
+            </GlassCard>
+
+            {/* Feature grid */}
+            <div style={{display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10, minHeight:0}}>
+              {features.map(([i,t,d,c]) => (
+                <FeatureCard key={t} icon={<span style={{fontSize:20}}>{i}</span>} iconColor={c} title={t}>{d}</FeatureCard>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: 5 modules + 2 plans */}
+          <div style={{display:'grid', gridTemplateRows:'1fr auto', gap:14, minHeight:0}}>
+            <GlassCard tone="60" radius="3xl" padding="lg" shadow="md">
+              <div style={{display:'flex', justifyContent:'space-between', alignItems:'center'}}>
+                <Eyebrow>Una app · cinco módulos</Eyebrow>
+                <Badge tone="brand" size="xs">All-in-one</Badge>
+              </div>
+              <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginTop:10}}>
+                <ModuleCard name="VOXORA Voice"   color="#22D3EE" icon="◐" description="Traducción y voz clonada en tiempo real." />
+                <ModuleCard name="VOXORA Studio"  color="#8B5CF6" icon="◆" description="Escenas, overlays y multistreaming." />
+                <ModuleCard name="VOXORA Connect" color="#EC4899" icon="✉" description="Chat unificado y CRM por espectador." />
+                <ModuleCard name="VOXORA Agent"   color="#F59E0B" icon="✦" description="Advisor + Copilot con auditoría." />
+                <ModuleCard name="VOXORA Cloud"   color="#10B981" icon="☁" description="Estudios, permisos y facturación." />
+                <ModuleCard name="Audio Mixer"    color="#3B82F6" icon="≡" description="4 canales · relleno con ducking." />
+              </div>
+            </GlassCard>
+
+            <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:10}}>
+              <PlanCard name="Sesión" eyebrow="Lanzamiento" price="$40.000" priceLabel="COP" credits={1000} liveHours={6}
+                features={[{label:'IA que orquesta la traducción', highlight:true}, '1 destino RTMP']}
+                ctaLabel="Pagar con Bold" />
+              <PlanCard name="Pro" highlight ribbon="Más popular" price="$300.000" priceLabel="COP" credits={10000} liveHours={30}
+                features={[{label:'IA que orquesta la traducción', highlight:true}, 'Multistreaming (3 destinos)']}
+                ctaLabel="Pagar con Bold" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body></html>

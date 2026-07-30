@@ -1,0 +1,64 @@
+# ============================================================================
+# VOXORA Core Monorepo — Master Open-Source .gitignore
+# ============================================================================
+
+# Secretos y Entornos
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.*
+!.env.example
+.dev.vars
+*.secret
+*.pem
+*.key
+*.cert
+
+# Dependencias y Módulos
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Directorios de Compilación y Artefactos
+dist/
+dist-electron/
+dist-protected/
+build/
+.output/
+.tanstack/
+.wrangler/
+.playwright-cli/
+test-results/
+coverage/
+
+# IDE y Configuraciones Locales de Editor
+.vscode/
+.vs/
+.claude/
+.antigravitycli/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Archivos del Sistema Operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs y Temporales
+logs/
+*.log
+*.tmp
+*.temp
+
+# Scripts de utilidad de una sola ejecución
+init_new_repo.bat
+cleanup_legacy.bat
+fix_images.bat
+

@@ -1,0 +1,20 @@
+<!-- @dsCard group="Colors" viewport="700x140" name="Semantic" subtitle="Success / danger / info pastels" -->
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html,body{margin:0;padding:0;font-family:var(--font-sans);color:var(--ink-black);background:var(--canvas)}
+  .frame{padding:20px;box-sizing:border-box}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .col{display:flex;flex-direction:column;gap:8px}
+  .lbl{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-quiet)}
+  .swatch{border-radius:12px;box-shadow:inset 0 0 0 1px rgba(13,8,22,.06)}
+  code{font-family:var(--font-mono);font-size:10px;color:var(--ink-slate-500)}
+</style>
+</head><body><div class="frame">
+<div class="row">
+  <div class="col" style="align-items:flex-start;gap:4px"><div class="swatch" style="width:120px;height:44px;background:var(--success-bg);border:1px solid var(--success-border)"></div><div style="color:var(--success-fg);font-size:11px;font-weight:700">SUCCESS</div></div>
+  <div class="col" style="align-items:flex-start;gap:4px"><div class="swatch" style="width:120px;height:44px;background:var(--danger-bg);border:1px solid var(--danger-border)"></div><div style="color:var(--danger-fg);font-size:11px;font-weight:700">DANGER</div></div>
+  <div class="col" style="align-items:flex-start;gap:4px"><div class="swatch" style="width:120px;height:44px;background:var(--info-bg);border:1px solid var(--info-border)"></div><div style="color:#088395;font-size:11px;font-weight:700">INFO</div></div>
+</div></div></body></html>

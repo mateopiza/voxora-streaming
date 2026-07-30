@@ -1,0 +1,38 @@
+{
+  "name": "@voxora/extension",
+  "version": "0.10.0",
+  "private": true,
+  "type": "module",
+  "description": "Extensión unificada Voxora Manifest V3 para navegadores.",
+  "author": "VOXORA Open Source Community",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "lint": "tsc --noEmit && node scripts/static-check.mjs --source",
+    "test": "vitest run",
+    "build": "node scripts/build.mjs && node scripts/static-check.mjs",
+    "build:prod": "node scripts/build.mjs --production && node scripts/static-check.mjs",
+    "dev:gateway": "tsx dev-gateway/cli.ts",
+    "test:e2e": "npm run build && playwright test",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/archiver": "^6.0.3",
+    "@types/chrome": "^0.1.2",
+    "@types/jsdom": "^27.0.0",
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.1",
+    "archiver": "^7.0.1",
+    "esbuild": "^0.25.0",
+    "jsdom": "^27.0.0",
+    "sharp": "^0.34.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.3",
+    "vitest": "^3.2.0",
+    "ws": "^8.18.0"
+  }
+}

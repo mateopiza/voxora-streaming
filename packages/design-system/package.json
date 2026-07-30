@@ -1,0 +1,8 @@
+{
+  "name": "@voxora/design-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VØXORA Design System — Tokens UI, guía de marca y recursos de diseño.",
+  "author": "VOXORA Open Source Community",
+  "license": "MIT"
+}
