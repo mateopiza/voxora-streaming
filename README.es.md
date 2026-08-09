@@ -12,23 +12,34 @@
   </h1>
 
   <p align="center" style="font-size: 1.35rem; font-weight: 600; color: #8B5CF6; max-width: 650px;">
-    <strong>«Tú hablas tu idioma, el mundo te escucha»</strong>
+    <strong>Infraestructura de Traducción de Voz por IA y Streaming en Tiempo Real</strong>
   </p>
 
-  <div align="center" style="background-color: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 12px; padding: 15px; max-width: 750px; margin: 20px 0;">
-    <h3 style="margin-top: 0; color: #22D3EE;">🎙️ Módulo VOXORA Translate</h3>
+  <p align="center" style="font-size: 1.05rem; font-style: italic; color: #6B7280; max-width: 650px;">
+    «Tú hablas tu idioma, el mundo te escucha»
+  </p>
+
+  <p align="center" style="font-size: 1.05rem; color: #4B5563; max-width: 800px;">
+    Plataforma de traducción de voz y síntesis de voz de baja latencia que integra procesamiento de audio en escritorio, OBS, overlays de navegador, dispositivos de cámara/micrófono virtual y streaming multi-plataforma — voz clonada, sincronización labial (lip-sync), chat omnicanal con CRM y retransmisión RTMP multi-plataforma, presentada aquí como caso de estudio de arquitectura e ingeniería.
+  </p>
+
+  <div align="center" style="background-color: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 12px; padding: 15px; max-width: 750px; margin: 20px 0;">
+    <h3 style="margin-top: 0; color: #22D3EE;">🚀 Pruébalo en vivo / Descarga la build funcional</h3>
     <p style="margin-bottom: 0; font-size: 1.1rem; color: #D1D5DB;">
-      Diseñado originalmente con estándares de alta exigencia para <strong>Webcam Streaming (Entretenimiento para adultos)</strong>, pero arquitectónicamente creado para ser <strong>100% útil y seguro para todos</strong> (Google Meet, Twitch, Zoom, Educación).
+      Actualmente hay una build de producción del <strong>Plugin OBS de VØXORA</strong> disponible para descargar en <a href="https://www.tryvoxora.live">tryvoxora.live</a>. Este repositorio público es una <strong>versión de portafolio / referencia</strong> de la arquitectura y componentes de implementación seleccionados; el código de producción y los artefactos de despliegue se mantienen por separado.
     </p>
   </div>
 
-  <p align="center" style="font-size: 1.05rem; color: #4B5563; max-width: 800px;">
-    Suite de traducción de voz en tiempo real con voz clonada, sincronización labial (lip-sync), chat omnicanal con CRM y retransmisión RTMP multi-plataforma — presentada aquí como caso de estudio de arquitectura e ingeniería.
-  </p>
+  <div align="center" style="background-color: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 12px; padding: 15px; max-width: 750px; margin: 20px 0;">
+    <h3 style="margin-top: 0; color: #8B5CF6;">🎙️ Módulo VOXORA Translate</h3>
+    <p style="margin-bottom: 0; font-size: 1.1rem; color: #D1D5DB;">
+      Desarrollado originalmente para el exigente mercado de creadores en vivo — incluyendo webcam streaming — donde <strong>la latencia, la privacidad y la interacción con audiencias internacionales</strong> son restricciones de diseño críticas. Su arquitectura modular se extiende a casos de uso como Google Meet, Twitch, Zoom y Educación.
+    </p>
+  </div>
 
   <div align="center" style="background-color: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 12px; padding: 14px 18px; max-width: 750px; margin: 10px 0;">
     <p style="margin: 0; font-size: 0.98rem; color: #374151;">
-      📁 <strong>Showcase de arquitectura e ingeniería.</strong> Este repositorio documenta el diseño e implementación de un producto real cuyo desarrollo activo está actualmente pausado. Se comparte con <strong>fines de portafolio</strong> — código y documentación de referencia, no un producto activamente mantenido y listo para desplegar. Licenciado bajo <strong>MIT</strong> para que cualquiera pueda estudiarlo, reutilizarlo o construir sobre él.
+      📁 <strong>Showcase de arquitectura e ingeniería.</strong> Este repositorio documenta el diseño e implementación de un producto real. Algunos componentes están en producción (ver arriba); el resto se comparte con <strong>fines de portafolio</strong> — código y documentación de referencia, no un producto empaquetado de un clic. Licenciado bajo <strong>MIT</strong> para que cualquiera pueda estudiarlo, reutilizarlo o construir sobre él.
     </p>
   </div>
 
@@ -60,6 +71,18 @@
 
 ---
 
+## ⚡ Pipeline Central de un Vistazo
+
+```mermaid
+graph LR
+    Mic["🎙️ Micrófono"] --> STT["📝 STT\n(Groq Whisper)"]
+    STT --> MT["🌍 Traducción\n(LLM)"]
+    MT --> TTS["🗣️ Síntesis de Voz\n(TTS Clonado)"]
+    TTS --> OBS["📹 OBS / Salida de Streaming"]
+```
+
+---
+
 ## 📊 Estado Funcional Real del Ecosistema
 
 | Componente | Estado Real | Progreso | Características Operativas |
@@ -71,11 +94,11 @@
 
 ---
 
-## 🎯 Versatilidad de Uso: Del Entretenimiento para Adultos a Google Meet
+## 🎯 Versatilidad de Uso: Del Streaming en Vivo a Google Meet
 
-VOXORA fue concebido y **diseñado originalmente para el streaming de alta exigencia en la industria del entretenimiento para adultos y webcamming** (plataformas como Chaturbate, Stripchat, Camsoda, etc.), donde la retención de audiencia internacional, la monetización en tiempo real y la privacidad son fundamentales.
+VOXORA fue concebido y **diseñado originalmente para el streaming de alta exigencia en la industria del webcamming y el entretenimiento para adultos** (plataformas como Chaturbate, Stripchat, Camsoda, etc.), donde la retención de audiencia internacional, la monetización en tiempo real y la privacidad son fundamentales.
 
-Sin embargo, gracias a su arquitectura modular limpia, VOXORA es **100% adaptable, seguro y funcional para cualquier escenario de comunicación global**:
+VOXORA está arquitecturado con **la seguridad, la privacidad y la operación de baja latencia como restricciones de diseño de primer nivel**, lo que permite que su arquitectura modular limpia se extienda a otros escenarios de comunicación global:
 
 - 🏢 **Reuniones de Negocios Corporativas**: Integración transparente mediante cámara virtual y micrófono auxiliar en **Google Meet**, **Microsoft Teams** o **Zoom**.
 - 🎓 **Webinars & Educación Internacional**: Imparte clases en español y permite que tus estudiantes te escuchen fluido en inglés, portugués, francés o japonés.
