@@ -12,23 +12,34 @@
   </h1>
 
   <p align="center" style="font-size: 1.35rem; font-weight: 600; color: #8B5CF6; max-width: 650px;">
-    <strong>“You speak your language, the world listens to you”</strong>
+    <strong>Real-Time AI Voice Translation &amp; Streaming Infrastructure</strong>
   </p>
 
-  <div align="center" style="background-color: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 12px; padding: 15px; max-width: 750px; margin: 20px 0;">
-    <h3 style="margin-top: 0; color: #22D3EE;">🎙️ VOXORA Translate Module</h3>
+  <p align="center" style="font-size: 1.05rem; font-style: italic; color: #6B7280; max-width: 650px;">
+    “You speak your language, the world listens to you”
+  </p>
+
+  <p align="center" style="font-size: 1.05rem; color: #4B5563; max-width: 800px;">
+    Low-latency speech translation and voice synthesis platform integrating desktop audio processing, OBS, browser overlays, virtual camera/audio devices, and multi-platform streaming — voice cloning, lip-sync, omni-channel chat with CRM, and multi-platform RTMP restreaming, presented here as an architecture &amp; engineering case study.
+  </p>
+
+  <div align="center" style="background-color: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 12px; padding: 15px; max-width: 750px; margin: 20px 0;">
+    <h3 style="margin-top: 0; color: #22D3EE;">🚀 Try it live / Download working build</h3>
     <p style="margin-bottom: 0; font-size: 1.1rem; color: #D1D5DB;">
-      Originally designed under the highest performance standards for <strong>Webcam Streaming (Adult Entertainment)</strong>, but architecturally built to be <strong>100% useful and secure for everyone</strong> (Google Meet, Twitch, Zoom, Education).
+      A production build of the <strong>VØXORA OBS Plugin</strong> is currently available for download at <a href="https://www.tryvoxora.live">tryvoxora.live</a>. This public repository is a <strong>portfolio / reference version</strong> of the architecture and selected implementation components; the production codebase and deployment artifacts are maintained separately.
     </p>
   </div>
 
-  <p align="center" style="font-size: 1.05rem; color: #4B5563; max-width: 800px;">
-    A real-time voice translation suite — voice cloning, lip-sync, omni-channel chat with CRM, and multi-platform RTMP restreaming — presented here as an architecture &amp; engineering case study.
-  </p>
+  <div align="center" style="background-color: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 12px; padding: 15px; max-width: 750px; margin: 20px 0;">
+    <h3 style="margin-top: 0; color: #8B5CF6;">🎙️ VOXORA Translate Module</h3>
+    <p style="margin-bottom: 0; font-size: 1.1rem; color: #D1D5DB;">
+      Originally developed for the demanding live-creator market — including webcam streaming — where <strong>latency, privacy, and international audience interaction</strong> are critical design constraints. Its modular architecture generalizes to Google Meet, Twitch, Zoom, and Education use cases.
+    </p>
+  </div>
 
   <div align="center" style="background-color: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 12px; padding: 14px 18px; max-width: 750px; margin: 10px 0;">
     <p style="margin: 0; font-size: 0.98rem; color: #374151;">
-      📁 <strong>Architecture &amp; engineering showcase.</strong> This repository documents the design and implementation of a real product whose active development is currently paused. It's shared for <strong>portfolio purposes</strong> — reference code and design docs, not an actively maintained product ready to deploy. Licensed under <strong>MIT</strong> so anyone can study, reuse, or build on it.
+      📁 <strong>Architecture &amp; engineering showcase.</strong> This repository documents the design and implementation of a real product. Selected components ship in production (see above); the rest is shared for <strong>portfolio purposes</strong> — reference code and design docs, not a fully packaged, one-click product. Licensed under <strong>MIT</strong> so anyone can study, reuse, or build on it.
     </p>
   </div>
 
@@ -60,6 +71,18 @@
 
 ---
 
+## ⚡ Core Pipeline at a Glance
+
+```mermaid
+graph LR
+    Mic["🎙️ Microphone"] --> STT["📝 STT\n(Groq Whisper)"]
+    STT --> MT["🌍 Translation\n(LLM)"]
+    MT --> TTS["🗣️ Voice Synthesis\n(Cloned TTS)"]
+    TTS --> OBS["📹 OBS / Streaming Output"]
+```
+
+---
+
 ## 📊 Actual Functional Status of the Ecosystem
 
 | Component | Status | Progress | Operational Features |
@@ -71,11 +94,11 @@
 
 ---
 
-## 🎯 Use Case Versatility: From Adult Entertainment to Google Meet
+## 🎯 Use Case Versatility: From Live Streaming to Google Meet
 
-VOXORA was originally conceived and **designed for demanding live streaming in the adult entertainment & webcamming industry** (platforms like Chaturbate, Stripchat, Camsoda, etc.), where international audience retention, real-time monetization, and privacy are critical.
+VOXORA was originally conceived and **designed for demanding live streaming in the webcamming and adult entertainment industry** (platforms like Chaturbate, Stripchat, Camsoda, etc.), where international audience retention, real-time monetization, and privacy are critical.
 
-However, thanks to its clean modular architecture, VOXORA is **100% adaptable, secure, and functional for any global communication scenario**:
+VOXORA is architected with **security, privacy, and low-latency operation as first-class design constraints**, which lets its clean modular architecture extend to other global communication scenarios:
 
 - 🏢 **Corporate Business Meetings**: Seamless integration via virtual camera and auxiliary microphone into **Google Meet**, **Microsoft Teams**, or **Zoom**.
 - 🎓 **Webinars & International Education**: Teach classes in your native language while students listen smoothly in English, Spanish, Portuguese, French, or Japanese.
