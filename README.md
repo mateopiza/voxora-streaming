@@ -28,6 +28,7 @@
     <p style="margin-bottom: 0; font-size: 1.1rem; color: #D1D5DB;">
       A production build of the <strong>VØXORA OBS Plugin</strong> is currently available for download at <a href="https://www.tryvoxora.live">tryvoxora.live</a>. This public repository is a <strong>portfolio / reference version</strong> of the architecture and selected implementation components; the production codebase and deployment artifacts are maintained separately.
     </p>
+    <video src="docs/media/voxora-live-demo.mp4" controls width="100%" style="border-radius: 8px; margin-top: 14px;"></video>
   </div>
 
   <div align="center" style="background-color: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 12px; padding: 15px; max-width: 750px; margin: 20px 0;">
